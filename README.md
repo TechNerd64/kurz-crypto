@@ -7,10 +7,16 @@ Install crypto library to Kurz
 kurz install crypto
 ```
 Install OpenSSL the backend library for crypto
+Linux Command:
 ```
 sudo apt update
 sudo apt install openssl libssl-dev
 ```
+Windows-equivalent (setup untested):
+```
+winget install ShiningLight.OpenSSL.Light
+```
+
 Actual use the crypto library
 ```
 use crypto
