@@ -1,18 +1,20 @@
-# statistics
+# crypto
 
-Statistics for lists of numbers in [Kurz](https://kurz-lang.github.io/kurz/).
-
-```
-kurz install statistics
-```
+Cryptography tools for [Kurz](https://kurz-lang.github.io/kurz/).
 
 ```
-use statistics
+kurz install crypto
+```
 
+```
+use crypto
+
+FIX EXAMPLE CODE LATER
 times := [31, 29, 35, 30, 28, 90, 33]
 print(median(times), deviation(times), percentile(times, 95))
 ```
 
+FIX FUNCTIONS LATER
 | Function | Gives |
 |---|---|
 | `median(numbers)` | The number in the middle |
@@ -26,4 +28,4 @@ print(median(times), deviation(times), percentile(times, 95))
 
 ## Make a library of your own
 
-Copy this repository with **Use this template**: a library is one file with the same name as the package, here `statistics.kurz`, with its tests inside. `kurz test statistics.kurz` runs them, and GitHub does the same after every push. Then add your library to the [list](https://github.com/kurz-lang/libraries).
+Copy this repository with **Use this template**: a library is one file with the same name as the package, here `crypto.kurz`, with its tests inside. `kurz test crypto.kurz` runs them, and GitHub does the same after every push. Then add your library to the [list](https://github.com/kurz-lang/libraries).
