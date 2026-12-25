@@ -2,10 +2,16 @@
 
 Cryptography tools for [Kurz](https://kurz-lang.github.io/kurz/).
 
+Install crypto library to Kurz
 ```
 kurz install crypto
 ```
-
+Install OpenSSL the backend library for crypto
+```
+sudo apt update
+sudo apt install openssl libssl-dev
+```
+Actual use the crypto library
 ```
 use crypto
 
