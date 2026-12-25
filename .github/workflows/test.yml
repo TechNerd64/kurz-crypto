@@ -1,0 +1,29 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: kurz-lang/kurz
+          path: kurz
+      - name: Set up Kurz
+        run: |
+          kurz/setup.sh
+          echo "$PWD/kurz" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v5
+        with:
+          path: library
+      - name: Test the library
+        working-directory: library
+        run: |
+          for file in *.kurz; do
+            [ "$file" = example.kurz ] || kurz test "$file"
+          done
+          [ ! -f example.kurz ] || kurz run example.kurz

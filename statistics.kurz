@@ -1,0 +1,100 @@
+# Statistics for lists of numbers. Get it with: kurz install statistics
+# The average, sum, min and max of a list are built into Kurz.
+
+statistics_need(numbers, count, what) =
+    if numbers.length < count: fail("{what} needs at least {count} numbers, but got {numbers.length}")
+
+# The number in the middle, or the average of the two in the middle: median([3, 1, 2]) is 2.0
+median(numbers) = percentile(numbers, 50)
+
+# The number that this percentage of the list is below, between two numbers if needed: percentile(times, 95)
+percentile(numbers, percentage) =
+    statistics_need(numbers, 1, "percentile")
+    if percentage < 0 or percentage > 100: fail("a percentile is from 0 to 100, not {percentage}")
+    sorted := numbers.sort()
+    place := float(percentage) / 100 * (sorted.length - 1)
+    low := floor(place)
+    high := min(low + 1, sorted.length - 1)
+    float(sorted[low]) + (float(sorted[high]) - float(sorted[low])) * (place - low)
+
+# How far the numbers are from their average: the average of the squares of the distances
+variance(numbers) =
+    statistics_need(numbers, 1, "variance")
+    middle := numbers.average()
+    total := 0.0
+    for x in numbers: total += (x - middle) * (x - middle)
+    total / numbers.length
+
+# The usual distance from the average: deviation([2, 4, 4, 4, 5, 5, 7, 9]) is 2.0
+deviation(numbers) = sqrt(variance(numbers))
+
+# The same for a sample, a part of all the numbers there are: it divides by one less
+sample_deviation(numbers) =
+    statistics_need(numbers, 2, "sample_deviation")
+    sqrt(variance(numbers) * numbers.length / (numbers.length - 1))
+
+# How much two lists go up and down together: 1.0 is always, 0.0 is not at all, -1.0 is the opposite
+correlation(a, b) =
+    line := statistics_pairs(a, b, "correlation")
+    if line.x == 0.0 or line.y == 0.0: fail("correlation needs numbers that are not all the same")
+    line.both / sqrt(line.x * line.y)
+
+# The straight line that fits best: line := trend(days, prices), then line.at(30)
+trend(a, b) =
+    line := statistics_pairs(a, b, "trend")
+    if line.x == 0.0: fail("trend needs numbers that are not all the same in the first list")
+    slope := line.both / line.x
+    Trend(slope, b.average() - slope * a.average())
+
+model Trend:
+    slope: float
+    start: float
+    at(x) = start + slope * x
+
+# The sums that correlation and trend share
+statistics_pairs(a, b, what) =
+    if a.length != b.length: fail("{what} needs two lists of the same length, not {a.length} and {b.length}")
+    statistics_need(a, 2, what)
+    middle_a := a.average()
+    middle_b := b.average()
+    x := 0.0
+    y := 0.0
+    both := 0.0
+    for i in 0..<a.length:
+        x += (a[i] - middle_a) * (a[i] - middle_a)
+        y += (b[i] - middle_b) * (b[i] - middle_b)
+        both += (a[i] - middle_a) * (b[i] - middle_b)
+    (x = x, y = y, both = both)
+
+test "median and percentile":
+    check(median([3, 1, 2]) == 2.0)
+    check(median([4, 1, 3, 2]) == 2.5)
+    check(median([1.5]) == 1.5)
+    check(percentile([10, 20, 30, 40, 50], 0) == 10.0)
+    check(percentile([10, 20, 30, 40, 50], 100) == 50.0)
+    check(percentile([10, 20, 30, 40, 50], 25) == 20.0)
+
+test "the list stays as it was":
+    numbers := [3, 1, 2]
+    middle := median(numbers)
+    check(numbers == [3, 1, 2])
+
+test "variance and deviation":
+    check(variance([2, 4, 4, 4, 5, 5, 7, 9]) == 4.0)
+    check(deviation([2, 4, 4, 4, 5, 5, 7, 9]) == 2.0)
+    check(deviation([5, 5]) == 0.0)
+    check(abs(sample_deviation([1, 2, 3, 4]) - 1.2909944487) < 0.000001)
+
+test "correlation and trend":
+    check(abs(correlation([1, 2, 3], [2, 4, 6]) - 1.0) < 0.000001)
+    check(abs(correlation([1, 2, 3], [6.0, 4.0, 2.0]) + 1.0) < 0.000001)
+    line := trend([1, 2, 3], [5, 7, 9])
+    check(line.slope == 2.0)
+    check(line.at(10) == 23.0)
+
+test "too few numbers":
+    message := ""
+    empty: [int] = []
+    try: message = "{median(empty)}"
+    catch problem: message = problem
+    check(message.has("at least 1 numbers"))

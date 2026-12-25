@@ -1,0 +1,29 @@
+# statistics
+
+Statistics for lists of numbers in [Kurz](https://kurz-lang.github.io/kurz/).
+
+```
+kurz install statistics
+```
+
+```
+use statistics
+
+times := [31, 29, 35, 30, 28, 90, 33]
+print(median(times), deviation(times), percentile(times, 95))
+```
+
+| Function | Gives |
+|---|---|
+| `median(numbers)` | The number in the middle |
+| `percentile(numbers, 95)` | The number that 95% of the list is below |
+| `variance(numbers)`, `deviation(numbers)` | How far the numbers are from their average |
+| `sample_deviation(numbers)` | The same, for a sample |
+| `correlation(a, b)` | How much two lists go up and down together, from -1.0 to 1.0 |
+| `trend(a, b)` | The straight line that fits best, with `slope`, `start` and `at(x)` |
+
+`.average()`, `.sum()`, `.min()` and `.max()` are built into Kurz.
+
+## Make a library of your own
+
+Copy this repository with **Use this template**: a library is one file with the same name as the package, here `statistics.kurz`, with its tests inside. `kurz test statistics.kurz` runs them, and GitHub does the same after every push. Then add your library to the [list](https://github.com/kurz-lang/libraries).

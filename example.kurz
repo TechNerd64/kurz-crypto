@@ -1,0 +1,11 @@
+# Run it from this folder: kurz run example.kurz
+use "statistics.kurz"
+
+times := [31, 29, 35, 30, 28, 90, 33]
+print("average {times.average():.1f}, median {median(times):.1f}")
+print("95 of 100 are below {percentile(times, 95):.1f}")
+
+days := [1, 2, 3, 4]
+prices := [10.0, 10.5, 11.2, 11.6]
+line := trend(days, prices)
+print("day 10: about {line.at(10):.2f}")
