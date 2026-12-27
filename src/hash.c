@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-const char *sha256(const char *message) {
+const char *sha256hash(const char *message) {
     static char output[65];
     unsigned char digest[EVP_MAX_MD_SIZE];
     unsigned int digest_length = 0;

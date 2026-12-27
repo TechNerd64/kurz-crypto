@@ -1,3 +1,9 @@
 # Cryptography tools for kurz. Get it with: kurz install crypto
 
+use "src/hash.c":
+    link linux "-lcrypto"
+    sha256hash(message: text): text
+    test(message: text): text
 
+print("Hello World - SHA-256 Hash vvv")
+print(sha256hash("Hello, world!"))
