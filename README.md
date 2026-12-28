@@ -2,9 +2,11 @@
 
 Cryptography tools for [Kurz](https://kurz-lang.github.io/kurz/).
 
+Disclaimer: a more-fleshed out cryptography library for Kurz can be found [here](https://github.com/krazybaboon17/kurz-crypto).  Google's AntiGravity produced a library much faster than this😅  Due to this, I will no longer be developing this and will pivot towards something new.
+
 Install crypto library to Kurz
 ```
-kurz install crypto
+kurz install technerd64/crypto
 ```
 Install OpenSSL the backend library for crypto
 Linux Command:
